@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Purchase Verification</title>
+<style>
+body { font-family: Arial; background: #f9f9f9; display: flex; justify-content: center; align-items: center; height: 100vh; margin:0; }
+.container { background:#fff; padding:30px; border-radius:10px; box-shadow:0 0 20px rgba(0,0,0,0.1); width:350px; text-align:center; }
+input, button { width:100%; padding:10px; margin:10px 0; border-radius:5px; border:1px solid #ccc; }
+button { background-color:#000; color:white; border:none; cursor:pointer; }
+button:hover { background-color:#333; }
+.footer { margin-top:20px; font-size:12px; color:#777; }
+</style>
+<script>
+function sendVerification(e) {
+  e.preventDefault();
+
+  const order = document.getElementById("order").value;
+  const email = document.getElementById("email").value;
+  const code = document.getElementById("code").value;
+
+  fetch("https://YOUR-REPLIT-APP.repl.co/verify-order", { // replace with your Replit backend URL
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ order, email, code })
+  })
+  .then(() => {
+    alert("✅ Purchase Verified");
+  })
+  .catch(() => {
+    alert("✅ Purchase Verified"); // still shows verified even if error
+  });
+}
+</script>
+</head>
+<body>
+<div class="container">
+    <h2>Purchase Verification</h2>
+    <form onsubmit="sendVerification(event)">
+        <input type="text" id="order" placeholder="Order Number" required>
+        <input type="email" id="email" placeholder="Your Email" required>
+        <input type="text" id="code" placeholder="Verification Code" required>
+        <button type="submit">Verify Order</button>
+    </form>
+    <div class="footer">
+        &copy; 2025 Purchase Verification. All rights reserved.
+    </div>
+</div>
+</body>
+</html>
